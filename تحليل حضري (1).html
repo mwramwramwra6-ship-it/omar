@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محلل الرقم القومي الشامل - ࿈ 𖤙 𝐇𝐀𝐃𝐑𝐀𝐖𝐘 ࿈ 𖤙</title>
+    <style>
+        :root {
+            --neon-ice: #00f0ff;
+            --neon-fire: #ff3300;
+            --bg-deep: #0a0a0f;
+            --glass: rgba(10, 10, 20, 0.7);
+            --text-main: #e0f0ff;
+            --text-muted: #8ab4d8;
+            --input-bg: rgba(0, 20, 40, 0.75);
+            --input-border: #1a3a5c;
+            --card-border: rgba(0, 240, 255, 0.3);
+            --verified-badge: #e60000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Cairo', 'Tahoma', sans-serif;
+        }
+
+        body {
+            background: var(--bg-deep);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            background-image:
+                radial-gradient(circle at 30% 20%, rgba(255, 50, 0, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(0, 220, 255, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(180, 0, 255, 0.1) 0%, transparent 60%);
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                repeating-linear-gradient(0deg, transparent, transparent 4px, rgba(0, 240, 255, 0.015) 4px, rgba(0, 240, 255, 0.015) 5px),
+                repeating-linear-gradient(90deg, transparent, transparent 100px, rgba(255, 50, 0, 0.02) 100px, rgba(255, 50, 0, 0.02) 101px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            background: var(--glass);
+            max-width: 650px;
+            width: 100%;
+            padding: 32px 28px;
+            border-radius: 20px;
+            box-shadow:
+                0 0 25px rgba(0, 200, 255, 0.2),
+                0 0 50px rgba(255, 60, 0, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            position: relative;
+            z-index: 1;
+            margin: 20px 0;
+        }
+
+        .container::before {
+            content: "";
+            position: absolute;
+            top: -1.5px;
+            left: 25px;
+            right: 25px;
+            height: 1.5px;
+            background: linear-gradient(90deg, var(--neon-ice), var(--neon-fire), var(--neon-ice));
+            border-radius: 4px;
+            opacity: 0.8;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .shifo-brand {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .shifo-title {
+            font-size: 46px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #00e5ff 0%, #ffffff 35%, #ff4000 75%, #ff0066 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 15px rgba(0, 220, 255, 0.8)) drop-shadow(0 0 30px rgba(255, 50, 0, 0.6));
+            line-height: 1;
+            display: inline-block;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--verified-badge);
+            color: #ffffff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px rgba(230, 0, 0, 0.6), 0 0 20px rgba(255, 0, 0, 0.3);
+            border: 2px solid #ffffff;
+            position: relative;
+            top: -8px;
+        }
+
+        .verified-badge svg {
+            width: 14px;
+            height: 14px;
+            fill: #ffffff;
+        }
+
+        .shifo-seal {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px auto;
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(145deg, #1a0000, #330000);
+            border: 2px solid #ff3333;
+            border-radius: 50%;
+            box-shadow: 0 0 18px rgba(255, 0, 0, 0.5), 0 0 35px rgba(255, 60, 0, 0.3);
+        }
+
+        .shifo-seal::before {
+            content: "";
+            position: absolute;
+            inset: -5px;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(255, 60, 0, 0.5);
+            opacity: 0.7;
+        }
+
+        .shifo-seal-text {
+            font-size: 13px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+            letter-spacing: 2px;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 20px;
+            color: #ccf0ff;
+            text-shadow: 0 0 12px rgba(0, 200, 255, 0.5);
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        .subtitle {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            color: #a0d4ff;
+            letter-spacing: 1px;
+            text-shadow: 0 0 6px rgba(0, 180, 255, 0.3);
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid var(--input-border);
+            border-radius: 12px;
+            font-size: 19px;
+            text-align: center;
+            letter-spacing: 3px;
+            transition: all 0.2s ease;
+            outline: none;
+            background: var(--input-bg);
+            color: #e0f5ff;
+            box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.5);
+        }
+
+        input:focus {
+            border-color: var(--neon-ice);
+            box-shadow:
+                0 0 15px rgba(0, 240, 255, 0.45),
+                0 0 30px rgba(255, 51, 0, 0.2),
+                inset 0 0 15px rgba(0, 0, 0, 0.55);
+            background: rgba(0, 30, 55, 0.85);
+        }
+
+        input::placeholder {
+            color: rgba(200, 220, 255, 0.25);
+            letter-spacing: 2px;
+        }
+
+        button {
+            width: 100%;
+            background: linear-gradient(135deg, #001a33 0%, #1a0808 100%);
+            color: #ffffff;
+            border: 1.5px solid #00ccff;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(0, 200, 255, 0.3), 0 0 40px rgba(255, 50, 0, 0.2);
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.5);
+            transition: all 0.15s ease;
+            margin-top: 8px;
+        }
+
+        button:hover {
+            border-color: #ff4400;
+            box-shadow: 0 0 28px rgba(255, 60, 0, 0.6), 0 0 55px rgba(0, 220, 255, 0.4);
+            background: linear-gradient(135deg, #002244 0%, #1f0a0a 100%);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .error-message {
+            color: #ff5555;
+            font-size: 13px;
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(255, 50, 50, 0.7);
+        }
+
+        .results {
+            margin-top: 28px;
+            display: none;
+        }
+
+        .section {
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1.5px solid rgba(0, 240, 255, 0.2);
+            text-shadow: 0 0 10px rgba(0, 200, 255, 0.5);
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-label {
+            color: #7eb8da;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(0, 180, 255, 0.25);
+        }
+
+        .result-value {
+            font-weight: 700;
+            color: #ffffff;
+            font-size: 13px;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+            background: rgba(0, 0, 0, 0.35);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .highlight-value {
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 200, 0, 0.6);
+        }
+
+        footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 11px;
+            color: #4f7a9c;
+            line-height: 1.8;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding-top: 18px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand {
+            background: linear-gradient(90deg, #00e0ff, #ff3d00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            font-size: 14px;
+            letter-spacing: 3px;
+            filter: drop-shadow(0 0 8px #ff3d0099);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .footer-seal-mini {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            background: #330000;
+            border: 1.5px solid #ff3333;
+            border-radius: 50%;
+            font-size: 7px;
+            font-weight: 900;
+            color: #fff;
+            box-shadow: 0 0 6px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="shifo-brand">
+            <span class="shifo-title">جـايـسـون الـمـظـلــم</span>
+            <span class="verified-badge" title="حساب موثوق رسمياً">
+                <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+            </span>
+        </div>
+        <div class="shifo-seal">
+            <span class="shifo-seal-text">࿈ 𖤙 𝐇𝐀𝐃𝐑𝐀𝐖𝐘 ࿈ 𖤙</span>
+        </div>
+        <h1>محلل الرقم القومي الشامل</h1>
+        <p class="subtitle">✦ نيون • جليد • نار ✦</p>
+    </header>
+
+    <div class="input-group">
+        <label for="fullName">🆔 الاسم الكامل (اختياري):</label>
+        <input type="text" id="fullName" placeholder=" أدخل الاسم الكامل ياقلب حضراوي ">
+    </div>
+
+    <div class="input-group">
+        <label for="nationalId">⚡ الرقم القومي (14 رقم):</label>
+        <input type="text" id="nationalId" maxlength="14" placeholder="مثال: 2950102XXXXXXX" inputmode="numeric">
+        <div id="errorMsg" class="error-message"></div>
+    </div>
+
+    <button onclick="analyzeID()">🔥 تحليل شامل 🔥</button>
+
+    <div id="resultsCard" class="results">
+        <!-- القسم 1: البيانات الأساسية -->
+        <div class="section">
+            <div class="section-title">🆔 البيانات الأساسية</div>
+            <div class="result-item"><span class="result-label">الاسم</span><span id="r_name" class="result-value highlight-value">-</span></div>
+            <div class="result-item"><span class="result-label">تاريخ الميلاد (ميلادي)</span><span id="r_birthDate" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">يوم الأسبوع</span><span id="r_weekday" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">العمر الحالي</span><span id="r_age" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">محافظة الميلاد</span><span id="r_gov" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">النوع</span><span id="r_gender" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">الجيل</span><span id="r_generation" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">الحالة العمرية</span><span id="r_ageStatus" class="result-value">-</span></div>
+        </div>
+
+        <!-- القسم 2: تقاويم -->
+        <div class="section">
+            <div class="section-title">📅 التقاويم المتعددة</div>
+            <div class="result-item"><span class="result-label">التاريخ الهجري</span><span id="r_hijri" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">التاريخ القبطي</span><span id="r_coptic" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">فصل الميلاد</span><span id="r_season" class="result-value">-</span></div>
+        </div>
+
+        <!-- القسم 3: أبراج وعناصر -->
+        <div class="section">
+            <div class="section-title">🌟 الأبراج والعناصر</div>
+            <div class="result-item"><span class="result-label">البرج الفلكي</span><span id="r_zodiac" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">البرج الصيني</span><span id="r_chineseZodiac" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">العنصر الصيني</span><span id="r_chineseElement" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">حجر الميلاد</span><span id="r_birthstone" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">زهرة الميلاد</span><span id="r_birthflower" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">لون الحظ</span><span id="r_luckyColor" class="result-value">-</span></div>
+        </div>
+
+        <!-- القسم 4: العمر بتفاصيل مجنونة -->
+        <div class="section">
+            <div class="section-title">⏳ العمر بكل التفاصيل</div>
+            <div class="result-item"><span class="result-label">بالسنوات والشهور والأيام</span><span id="r_ageFull" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">إجمالي الأيام</span><span id="r_totalDays" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">إجمالي الساعات (تقريبي)</span><span id="r_totalHours" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">إجمالي الدقائق (تقريبي)</span><span id="r_totalMinutes" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">الأيام المتبقية لعيد الميلاد</span><span id="r_daysToBirthday" class="result-value">-</span></div>
+        </div>
+
+        <!-- القسم 5: تحليلات رقمية -->
+        <div class="section">
+            <div class="section-title">📊 تحليلات رقمية للرقم القومي</div>
+            <div class="result-item"><span class="result-label">مجموع الأرقام</span><span id="r_sumDigits" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">متوسط الأرقام</span><span id="r_avgDigits" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">الرقم الأكثر تكراراً</span><span id="r_mostFreq" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">الرقم التسلسلي</span><span id="r_serial" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">رقم التحقق (Check Digit)</span><span id="r_checkDigit" class="result-value">-</span></div>
+        </div>
+
+        <!-- القسم 6: معلومات تاريخية وقانونية -->
+        <div class="section">
+            <div class="section-title">🏛️ معلومات تاريخية وقانونية</div>
+            <div class="result-item"><span class="result-label">الرئيس وقت الميلاد</span><span id="r_president" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">أهلية الانتخابات</span><span id="r_vote" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">أهلية الزواج</span><span id="r_marriage" class="result-value">-</span></div>
+            <div class="result-item"><span class="result-label">سن التقاعد</span><span id="r_retirement" class="result-value">-</span></div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="footer-brand">࿈ 𖤙 𝐇𝐀𝐃𝐑𝐀𝐖𝐘 ࿈ 𖤙 <span class="footer-seal-mini">ش</span></p>
+        <p>❄️ تحليل فوري • آمن • بدون تخزين ❄️</p>
+        <p style="margin-top:5px;">© 2026 ࿈ 𖤙 𝐇𝐀𝐃𝐑𝐀𝐖𝐘 ࿈ 𖤙 جميع الحقوق محفوظة.</p>
+    </footer>
+</div>
+
+<script>
+    const govCodes = {
+        "01": "القاهرة", "02": "الإسكندرية", "03": "بورسعيد", "04": "السويس",
+        "11": "دمياط", "12": "الدقهلية", "13": "الشرقية", "14": "القليوبية",
+        "15": "كفر الشيخ", "16": "الغربية", "17": "المنوفية", "18": "البحيرة",
+        "19": "الإسماعيلية", "21": "الجيزة", "22": "بني سويف", "23": "الفيوم",
+        "24": "المنيا", "25": "أسيوط", "26": "سوهاج", "27": "قنا",
+        "28": "أسوان", "29": "الأقصر", "31": "البحر الأحمر", "32": "الوادي الجديد",
+        "33": "مطروح", "34": "شمال سيناء", "35": "جنوب سيناء", "88": "خارج الجمهورية"
+    };
+
+    const zodiacSigns = [
+        { name: "برج الجدي", emoji: "♑", start: [1, 1], end: [1, 19] },
+        { name: "برج الدلو", emoji: "♒", start: [1, 20], end: [2, 18] },
+        { name: "برج الحوت", emoji: "♓", start: [2, 19], end: [3, 20] },
+        { name: "برج الحمل", emoji: "♈", start: [3, 21], end: [4, 19] },
+        { name: "برج الثور", emoji: "♉", start: [4, 20], end: [5, 20] },
+        { name: "برج الجوزاء", emoji: "♊", start: [5, 21], end: [6, 20] },
+        { name: "برج السرطان", emoji: "♋", start: [6, 21], end: [7, 22] },
+        { name: "برج الأسد", emoji: "♌", start: [7, 23], end: [8, 22] },
+        { name: "برج العذراء", emoji: "♍", start: [8, 23], end: [9, 22] },
+        { name: "برج الميزان", emoji: "♎", start: [9, 23], end: [10, 22] },
+        { name: "برج العقرب", emoji: "♏", start: [10, 23], end: [11, 21] },
+        { name: "برج القوس", emoji: "♐", start: [11, 22], end: [12, 21] },
+        { name: "برج الجدي", emoji: "♑", start: [12, 22], end: [12, 31] }
+    ];
+
+    const chineseZodiac = ["الفأر 🐭", "الثور 🐮", "النمر 🐯", "الأرنب 🐰", "التنين 🐉", "الثعبان 🐍", "الحصان 🐴", "الماعز 🐐", "القرد 🐵", "الديك 🐔", "الكلب 🐶", "الخنزير 🐷"];
+    const chineseElements = ["معدن ⚙️", "ماء 💧", "خشب 🌿", "نار 🔥", "تراب 🪨"];
+    const birthstones = ["جارنيت", "جمشت", "أكوامارين", "ألماس", "زمرد", "لؤلؤ", "ياقوت", "زبرجد", "ياقوت أزرق", "أوبال", "توباز", "فيروز"];
+    const birthflowers = ["قرنفل", "بنفسج", "نرجس", "أقحوان", "زنبق", "ورد", "لافندر", "جلاديوس", "نجمة", "قطيفة", "أقحوان ذهبي", "هولي"];
+    const luckyColors = ["أحمر داكن", "بنفسجي", "أزرق فاتح", "أبيض", "أخضر", "أصفر", "فضي", "ذهبي", "أزرق غامق", "وردي", "برتقالي", "أحمر"];
+    const weekdays = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+    function getZodiac(month, day) {
+        for (let z of zodiacSigns) {
+            if ((month === z.start[0] && day >= z.start[1]) || (month === z.end[0] && day <= z.end[1])) {
+                return z.emoji + " " + z.name;
+            }
+        }
+        return "-";
+    }
+
+    function getChineseZodiac(year) {
+        return chineseZodiac[(year - 4) % 12];
+    }
+
+    function getChineseElement(year) {
+        return chineseElements[Math.floor(((year - 4) % 10) / 2)];
+    }
+
+    function getSeason(month) {
+        if (month >= 3 && month <= 5) return "ربيع 🌸";
+        if (month >= 6 && month <= 8) return "صيف ☀️";
+        if (month >= 9 && month <= 11) return "خريف 🍂";
+        return "شتاء ❄️";
+    }
+
+    function getGeneration(year) {
+        if (year >= 2013) return "جيل ألفا";
+        if (year >= 1997) return "جيل Z";
+        if (year >= 1981) return "جيل الألفية";
+        if (year >= 1965) return "جيل X";
+        if (year >= 1946) return "جيل الطفرة السكانية";
+        return "الجيل الصامت";
+    }
+
+    function getPresident(year) {
+        if (year >= 2014) return "عبد الفتاح السيسي";
+        if (year >= 2012) return "محمد مرسي";
+        if (year >= 2011) return "المجلس الأعلى للقوات المسلحة";
+        if (year >= 1981) return "حسني مبارك";
+        if (year >= 1970) return "أنور السادات";
+        if (year >= 1954) return "جمال عبد الناصر";
+        if (year >= 1952) return "محمد نجيب";
+        return "الملك فاروق";
+    }
+
+    function getAgeStatus(age) {
+        if (age < 18) return "قاصر 👶";
+        if (age < 60) return "بالغ 🧑";
+        return "مسن 👴";
+    }
+
+    function hijriApprox(year, month, day) {
+        const jd = Math.floor((1461 * (year + 4800 + Math.floor((month - 14) / 12))) / 4) +
+                   Math.floor((367 * (month - 2 - 12 * Math.floor((month - 14) / 12))) / 12) -
+                   Math.floor((3 * Math.floor((year + 4900 + Math.floor((month - 14) / 12)) / 100)) / 4) +
+                   day - 32075;
+        const l = jd - 1948440 + 10632;
+        const n = Math.floor((l - 1) / 10631);
+        const l2 = l - 10631 * n + 354;
+        const j = Math.floor((10985 - l2) / 5316) * Math.floor((50 * l2) / 17719) + Math.floor(l2 / 5670) * Math.floor((43 * l2) / 15238);
+        const l3 = l2 - Math.floor((30 - j) / 15) * Math.floor((17719 * j) / 50) - Math.floor(j / 16) * Math.floor((15238 * j) / 43) + 29;
+        const m = Math.floor((24 * l3) / 709);
+        const d = l3 - Math.floor((709 * m) / 24);
+        const y = 30 * n + j - 30;
+        return `${d} / ${m} / ${y} هـ (تقريبي)`;
+    }
+
+    function copticApprox(year, month, day) {
+        const copticYear = year - 284;
+        const copticMonth = month;
+        let copticDay = day;
+        if (month === 9 && day >= 11) return `${day - 10} / توت / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 10 && day >= 11) return `${day - 10} / بابه / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 11 && day >= 10) return `${day - 9} / هاتور / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 12 && day >= 10) return `${day - 9} / كيهك / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 1 && day >= 9) return `${day - 8} / طوبة / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 2 && day >= 8) return `${day - 7} / أمشير / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 3 && day >= 10) return `${day - 9} / برمهات / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 4 && day >= 9) return `${day - 8} / برمودة / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 5 && day >= 9) return `${day - 8} / بشنس / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 6 && day >= 8) return `${day - 7} / بؤونة / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 7 && day >= 8) return `${day - 7} / أبيب / ${copticYear + 1} قبطي (تقريبي)`;
+        if (month === 8 && day >= 7) return `${day - 6} / مسرى / ${copticYear + 1} قبطي (تقريبي)`;
+        return `${day + 5} / النسئ / ${copticYear} قبطي (تقريبي)`;
+    }
+
+    function analyzeID() {
+        const fullName = document.getElementById('fullName').value.trim();
+        const idInput = document.getElementById('nationalId').value.trim();
+        const errorMsg = document.getElementById('errorMsg');
+        const resultsCard = document.getElementById('resultsCard');
+
+        errorMsg.style.display = 'none';
+        resultsCard.style.display = 'none';
+
+        if (!/^\d{14}$/.test(idInput)) {
+            showError("⚠️ خطأ: يجب إدخال 14 رقماً بالضبط.");
+            return;
+        }
+
+        const centuryCode = idInput.charAt(0);
+        const yearPair = idInput.substring(1, 3);
+        const monthPair = idInput.substring(3, 5);
+        const dayPair = idInput.substring(5, 7);
+        const govPair = idInput.substring(7, 9);
+        const serial = idInput.substring(9, 12);
+        const genderDigit = idInput.charAt(12);
+        const checkDigit = idInput.charAt(13);
+
+        let century = "";
+        if (centuryCode === "2") century = "19";
+        else if (centuryCode === "3") century = "20";
+        else if (centuryCode === "4") century = "21";
+        else {
+            showError("⚠️ رقم القرن غير مدعوم.");
+            return;
+        }
+
+        const birthYear = parseInt(century + yearPair);
+        const birthMonth = parseInt(monthPair);
+        const birthDay = parseInt(dayPair);
+
+        const birthDateObj = new Date(birthYear, birthMonth - 1, birthDay);
+        if (birthDateObj.getFullYear() !== birthYear || birthDateObj.getMonth() !== birthMonth - 1 || birthDateObj.getDate() !== birthDay) {
+            showError("⚠️ تاريخ الميلاد غير صالح.");
+            return;
+        }
+
+        const govName = govCodes[govPair];
+        if (!govName) {
+            showError("⚠️ كود المحافظة غير معروف.");
+            return;
+        }
+
+        const gender = (parseInt(genderDigit) % 2 === 0) ? "أنثى ♀️" : "ذكر ♂️";
+        const today = new Date();
+        let ageYears = today.getFullYear() - birthDateObj.getFullYear();
+        let ageMonths = today.getMonth() - birthDateObj.getMonth();
+        let ageDays = today.getDate() - birthDateObj.getDate();
+        if (ageDays < 0) { ageMonths--; const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0); ageDays += prevMonth.getDate(); }
+        if (ageMonths < 0) { ageYears--; ageMonths += 12; }
+
+        const totalDays = Math.floor((today - birthDateObj) / (1000 * 60 * 60 * 24));
+        const totalHours = totalDays * 24;
+        const totalMinutes = totalHours * 60;
+
+        let nextBirthday = new Date(today.getFullYear(), birthMonth - 1, birthDay);
+        if (nextBirthday < today) nextBirthday.setFullYear(today.getFullYear() + 1);
+        const daysToBirthday = Math.ceil((nextBirthday - today) / (1000 * 60 * 60 * 24));
+
+        const weekday = weekdays[birthDateObj.getDay()];
+        const zodiac = getZodiac(birthMonth, birthDay);
+        const chZodiac = getChineseZodiac(birthYear);
+        const chElement = getChineseElement(birthYear);
+        const season = getSeason(birthMonth);
+        const generation = getGeneration(birthYear);
+        const president = getPresident(birthYear);
+        const ageStatus = getAgeStatus(ageYears);
+        const stone = birthstones[birthMonth - 1];
+        const flower = birthflowers[birthMonth - 1];
+        const luckyColor = luckyColors[birthMonth - 1];
+        const hijri = hijriApprox(birthYear, birthMonth, birthDay);
+        const coptic = copticApprox(birthYear, birthMonth, birthDay);
+
+        const digits = idInput.split('').map(Number);
+        const sumDigits = digits.reduce((a, b) => a + b, 0);
+        const avgDigits = (sumDigits / 14).toFixed(2);
+        let freq = {};
+        digits.forEach(d => freq[d] = (freq[d] || 0) + 1);
+        let mostFreq = Object.entries(freq).sort((a, b) => b[1] - a[1])[0];
+        const mostFreqStr = `رقم ${mostFreq[0]} (تكرر ${mostFreq[1]} مرات)`;
+
+        const voteEligible = ageYears >= 18 ? "مؤهل ✅" : "غير مؤهل ❌";
+        const marriageEligible = (gender.includes("ذكر") && ageYears >= 21) || (gender.includes("أنثى") && ageYears >= 18) ? "مؤهل ✅" : "غير مؤهل ❌";
+        const retirementYears = 60 - ageYears;
+        const retirementStatus = retirementYears > 0 ? `متبقي ${retirementYears} سنة` : "متقاعد ✅";
+
+        // تعبئة النتائج
+        document.getElementById('r_name').innerText = fullName || "غير محدد";
+        document.getElementById('r_birthDate').innerText = `${birthDay} / ${birthMonth} / ${birthYear}`;
+        document.getElementById('r_weekday').innerText = weekday;
+        document.getElementById('r_age').innerText = `${ageYears} سنة، ${ageMonths} شهر، ${ageDays} يوم`;
+        document.getElementById('r_gov').innerText = govName;
+        document.getElementById('r_gender').innerText = gender;
+        document.getElementById('r_generation').innerText = generation;
+        document.getElementById('r_ageStatus').innerText = ageStatus;
+        document.getElementById('r_hijri').innerText = hijri;
+        document.getElementById('r_coptic').innerText = coptic;
+        document.getElementById('r_season').innerText = season;
+        document.getElementById('r_zodiac').innerText = zodiac;
+        document.getElementById('r_chineseZodiac').innerText = chZodiac;
+        document.getElementById('r_chineseElement').innerText = chElement;
+        document.getElementById('r_birthstone').innerText = stone;
+        document.getElementById('r_birthflower').innerText = flower;
+        document.getElementById('r_luckyColor').innerText = luckyColor;
+        document.getElementById('r_ageFull').innerText = `${ageYears} سنة، ${ageMonths} شهر، ${ageDays} يوم`;
+        document.getElementById('r_totalDays').innerText = totalDays.toLocaleString() + " يوم";
+        document.getElementById('r_totalHours').innerText = totalHours.toLocaleString() + " ساعة";
+        document.getElementById('r_totalMinutes').innerText = totalMinutes.toLocaleString() + " دقيقة";
+        document.getElementById('r_daysToBirthday').innerText = daysToBirthday + " يوم";
+        document.getElementById('r_sumDigits').innerText = sumDigits;
+        document.getElementById('r_avgDigits').innerText = avgDigits;
+        document.getElementById('r_mostFreq').innerText = mostFreqStr;
+        document.getElementById('r_serial').innerText = serial;
+        document.getElementById('r_checkDigit').innerText = checkDigit;
+        document.getElementById('r_president').innerText = president;
+        document.getElementById('r_vote').innerText = voteEligible;
+        document.getElementById('r_marriage').innerText = marriageEligible;
+        document.getElementById('r_retirement').innerText = retirementStatus;
+
+        resultsCard.style.display = 'block';
+        resultsCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function showError(msg) {
+        const errorMsg = document.getElementById('errorMsg');
+        errorMsg.innerText = msg;
+        errorMsg.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
